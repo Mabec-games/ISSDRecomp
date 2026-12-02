@@ -1,0 +1,11 @@
+International Superstar Soccer Deluxe @VERSION@
+
+Run the ISSDRecomp AppImage and choose your legally owned game disc when
+prompted. The AppImage includes OpenBIOS but does not include the game disc
+or a retail BIOS image.
+
+Use the launcher to configure controls and mods. Online play is available
+from its netplay screen when both players use the same supported disc image.
+
+Your settings, mods, cache, and memory cards are stored in your user data
+directory and are kept when you update the AppImage.

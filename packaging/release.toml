@@ -1,0 +1,31 @@
+# Linux AppImage release configuration for ISS Deluxe.
+schema = 1
+
+[product]
+name = "ISSDRecomp"
+display_name = "International Superstar Soccer Deluxe"
+exe_name = "ISSDRecomp"
+version_file = "VERSION"
+runtime_target = "psx-runtime"
+
+[build]
+cmake_args = ["-DPSX_PGXP_VARIANT=OFF"]
+# PSXRecomp forwards this backend choice to both the game runtime and launcher.
+linux_cmake_args = ["-DPSX_SDL_BACKEND=SDL2"]
+
+[aot]
+mode = "none"
+
+[overlay_toolchain]
+ship = true
+
+[payload]
+start_here = "packaging/release/START_HERE.txt"
+files = ["README.md"]
+
+[linux]
+app_run = "packaging/linux/AppRun"
+desktop_file = "packaging/linux/ISSDRecomp.desktop"
+icon = "assets/issd-recomp.png"
+payload_dir = "issd-recomp"
+env_prefix = "ISSD_RECOMP"

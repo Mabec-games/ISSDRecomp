@@ -1,0 +1,54 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "International Superstar Soccer Deluxe"
+id = "SLES-00511"
+players = 2
+exe = "disc/SLES_005.11"
+disc = "disc/International Superstar Soccer Deluxe (Europe).cue"
+load_address = "0x80010000"
+entry_pc = "0x8001827C"
+text_size = "0x0016F800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "International Superstar Soccer Deluxe (Europe).bin"
+cue_name = "International Superstar Soccer Deluxe (Europe).cue"
+boot_exe = "SLES_005.11"
+known_sizes = [282240000]
+known_md5 = [
+  "952cd219e13ca39dba4097d5249590d6",
+]
+known_sha1 = [
+  "ffadb47cb54bb626caeac0fdfbc1f5bfcfb56b0d",
+]
+known_crc32 = [
+  "135fc3d2",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "International Superstar Soccer Deluxe Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "b17256376772b96ece0f17b888f38135d740df9b2ede048f3ca9713f57a2af29"
