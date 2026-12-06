@@ -196,8 +196,13 @@ against its SHA-256. The result imports only Windows' own DLLs.
 
 ## Legal
 
-This repository contains no game code, graphics or audio from the original:
-the game's C code is generated locally from your own disc into `generated/`,
-which is not committed. You must own the game and provide your own disc image. International Superstar
-Soccer Deluxe is a trademark of Konami. This project is not affiliated with or
-endorsed by Konami.
+The source in this repository contains no game code, graphics or audio from
+the original: the game's C code is generated locally from your own disc into
+`generated/`, which is not committed.
+
+The release downloads contain the game's program code in recompiled, compiled
+form, but no graphics, audio, video or other disc data, and no retail BIOS.
+They do not run without your own disc image, and you must own the game.
+
+International Superstar Soccer Deluxe is a trademark of Konami. This project is
+not affiliated with or endorsed by Konami.
