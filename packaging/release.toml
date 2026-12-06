@@ -3,7 +3,7 @@ schema = 1
 
 [product]
 name = "ISSDRecomp"
-display_name = "International Superstar Soccer Deluxe"
+display_name = "International Superstar Soccer Deluxe Recomp"
 exe_name = "ISSDRecomp"
 version_file = "VERSION"
 runtime_target = "psx-runtime"
@@ -12,6 +12,7 @@ runtime_target = "psx-runtime"
 cmake_args = ["-DPSX_PGXP_VARIANT=OFF"]
 # PSXRecomp forwards this backend choice to both the game runtime and launcher.
 linux_cmake_args = ["-DPSX_SDL_BACKEND=SDL2"]
+pgo_train_headless = true
 
 [aot]
 mode = "none"

@@ -1,4 +1,4 @@
-International Superstar Soccer Deluxe @VERSION@
+International Superstar Soccer Deluxe Recomp @VERSION@
 
 Run the ISSDRecomp AppImage and choose your legally owned game disc when
 prompted. The AppImage includes OpenBIOS but does not include the game disc

@@ -28,13 +28,18 @@ psxrecomp_add_game_runtime(psx-runtime
     ENABLE_NETPLAY_IF_PRESENT
     NETPLAY_LOBBY_URL "ws://netplay.retcomm.net:8765"
     ENABLE_SETUP_WIZARD
-    WINDOW_TITLE "International Superstar Soccer Deluxe Recompilation"
+    WINDOW_TITLE "International Superstar Soccer Deluxe Recomp"
     DEFAULT_GAME_CONFIG_PATH "game.toml"
     MAX_PLAYERS 2
     EXE_NAME "ISSDRecomp"
-    LAUNCHER_BRAND "${CMAKE_CURRENT_SOURCE_DIR}/launcher_assets/img/iss-deluxe-logo.tga"
+    LAUNCHER_BRAND "${CMAKE_CURRENT_SOURCE_DIR}/launcher_assets/img/iss-deluxe-logo-alpha.tga"
+    LAUNCHER_THEME "${CMAKE_CURRENT_SOURCE_DIR}/launcher_assets/theme.ini"
     APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/issd-recomp.ico"
     GEN_MARKER "generated/SLES_005.11_dispatch.c"
     GEN_FULL_GLOB "generated/SLES_005.11_full_*.c"
     CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
+    EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/issd_widescreen.c"
+                   "${CMAKE_CURRENT_SOURCE_DIR}/src/issd_netplay.c"
+                   "${CMAKE_CURRENT_SOURCE_DIR}/src/issd_hud.c"
+                   "${CMAKE_CURRENT_SOURCE_DIR}/src/issd_portable.c"
 )

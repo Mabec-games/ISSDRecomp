@@ -1,0 +1,43 @@
+format_version = 11
+id = "issd.enhancement.hud"
+version = "1.0.0"
+name = "Match HUD"
+author = "ISSDRecomp"
+description = "Where the match HUD (score, clock, player names, radar) is drawn. Your own setting: online it never depends on the other player's."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-00511"
+
+[[feature]]
+id = "hud"
+name = "HUD layout"
+description = "On: the match HUD (score, clock, player names, radar) uses your chosen layout, Screen edges unless changed under All mods: in 16:9 the score and clock move to the top corners and the names to the bottom corners. Other layouts: Original (centred) or Hidden. Off: the game's original centred HUD. Your own setting; online it never depends on the other player's."
+group = "Visual"
+default_enabled = true
+quick = true
+
+[[option]]
+feature = "hud"
+id = "layout"
+label = "Layout"
+type = "choice"
+default = "edges"
+
+[[option.choice]]
+value = "edges"
+label = "Screen edges"
+
+[[option.choice]]
+value = "original"
+label = "Original (centred)"
+
+[[option.choice]]
+value = "hidden"
+label = "Hidden"
+
+[[plugin]]
+feature = "hud"
+id = "issd.hud"
+netplay = "host_only"

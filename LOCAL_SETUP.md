@@ -4,8 +4,14 @@ PSXRecomp and recomp-ui are checked out as root-level submodules; recomp-net and
 
 The current framework probe accepted the supplied CUE/BIN. It warns generically about one-track dumps, but this disc is represented as one track and the generated netplay gate requires exactly one track plus the matching TOC fingerprint.
 
-## Current blocker
+## Build status
 
-`build_emitters.sh` reaches CMake configuration, then stops at PSXRecomp's test-registration audit. It reports `tools/tests/test_audited_region_cache.py` and `tools/tests/test_debug_transport.py` as present but unregistered. No framework source was changed. The emitter build, game-code generation, and runtime build remain pending until this framework check is corrected or the project pins a revision without the issue.
+The two existing offline-tool unit tests are now listed in the pinned PSXRecomp checkout's `recompiler/CMakeLists.txt`. The test-registration audit passed and both emitter programs built. This local framework edit makes the submodule dirty, so the current playtest build uses `--allow-dirty` and its artifact is not suitable for publication.
 
-After resolving that framework issue, build the emitters, generate game code, and rebuild the runtime. See `README.md` for the commands. The first-pass seed list is expected to grow as runtime-loaded code and overlays are discovered.
+`scripts/package_release.sh` now verifies the configured CUE against `game.toml` and extracts `disc/SLES_005.11` before invoking the shared release builder. Game-code generation succeeded (349 generated shards). Runtime CMake then attempted to fetch the framework's pinned libwebp source from `codeload.github.com`, but DNS is blocked in this agent environment. Retry the playtest command in a network-enabled terminal:
+
+```sh
+./scripts/package_release.sh --channel playtest --platform linux --allow-dirty
+```
+
+The first-pass seed list is expected to grow as runtime-loaded code and overlays are discovered. Native 16:9 work also remains outstanding.

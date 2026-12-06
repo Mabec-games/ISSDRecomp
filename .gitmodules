@@ -1,8 +1,8 @@
 [submodule "psxrecomp"]
 	path = psxrecomp
-	url = https://github.com/RetroPortingToolKit/psxrecomp.git
-	branch = master
+	url = https://github.com/Mabec-games/psxrecomp.git
+	branch = issd-recomp
 [submodule "recomp-ui"]
 	path = recomp-ui
-	url = https://github.com/RetroPortingToolKit/recomp-ui.git
-	branch = master
+	url = https://github.com/Mabec-games/recomp-ui.git
+	branch = issd-recomp

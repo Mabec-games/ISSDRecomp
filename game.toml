@@ -2,7 +2,7 @@
 # Review before shipping. Runtime quirks / overlay seeds still need hand work.
 
 [game]
-name = "International Superstar Soccer Deluxe"
+name = "International Superstar Soccer Deluxe Recomp"
 id = "SLES-00511"
 players = 2
 exe = "disc/SLES_005.11"
@@ -33,9 +33,12 @@ known_crc32 = [
 seeds = "seeds/ghidra_funcs.txt"
 out_dir = "generated"
 strict = true
+# Entry/filter hooks for trusted title plugins (issd.widescreen: AddPrims,
+# and the GPU linked-list DMA kick that sends the finished ordering table).
+mod_function_entry_funcs = ["0x800F8860", "0x800FB048"]
 
 [runtime]
-window_title = "International Superstar Soccer Deluxe Recompiled"
+window_title = "International Superstar Soccer Deluxe Recomp"
 memcard_dir = "saves"
 overlay_cache = true
 
@@ -43,12 +46,42 @@ overlay_cache = true
 renderer = "opengl"
 aspect_ratio = "4:3"
 
+# Launcher low-power warning (shown once, after disc/BIOS setup; never a gate).
+# Measured 2026-12-06: a 16:9 match costs 10.6 ms of one core per 20 ms PAL
+# frame on a Ryzen 9 6900HS, which scores ~510 (dev and Windows Release builds
+# agree within 5%). Full speed needs <= ~19 ms/frame: 510 * 10.6 / 19 = ~285.
+# A Pentium Silver J5040 ran matches at 18-20 fps (about 40% speed).
+[performance]
+min_cpu_score = 280
+recommended_cpu = "For full speed it needs a mid-range processor from about 2019 or newer, such as an Intel Core i5 (10th generation or later) or an AMD Ryzen 5 3000 series or newer, or a Steam Deck. Low-power chips such as Intel Celeron, Pentium Silver or Atom are too slow."
+
 [controller]
 default_mode = "digital"
+# ISS Deluxe reads digital pads only: a DualShock in analog mode (ID 0x73)
+# gets no response. Offline the runtime boots pads digital anyway, but
+# netplay presents the saved seat mode as-is, so an "analog" setting left
+# the player with dead controls online. Pin it and hide the selector.
+lock_mode = true
 
 # Online mount gate: digests + track count + optional TOC fingerprint
 # (see docs/NETPLAY.md).
+multitap_analog = true
 [netplay]
+# The host's mod plan travels with LAN rooms too (MOTK6 START): with the
+# issd-match profile that is the match view (the host's Widescreen switch)
+# and its options, so every peer runs the same picture.
+content_negotiation = true
 require_cue = true
 required_tracks = 1
 required_disc_fp = "b17256376772b96ece0f17b888f38135d740df9b2ede048f3ca9713f57a2af29"
+
+# Native-wide 16:9 (issd.enhancement.widescreen). Every site is identity at 4:3.
+# A 16:9 netplay match widens them on every peer (src/issd_netplay.c).
+[widescreen.cull]
+# func_8001A540 sprite-part submit: x+16 < 273 keeps x in [-16, 256].
+bias_sites = ["0x8001A95C"]   # addiu v0, v0, 16
+range_sites = ["0x8001A964"]  # sltiu v0, v0, 273
+
+# Dashboard mods card (the theme puts it above the GAME card, led by widescreen).
+[launcher]
+quick_controls = true

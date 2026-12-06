@@ -1,0 +1,23 @@
+format_version = 11
+id = "issd.enhancement.widescreen"
+version = "1.0.0"
+name = "Widescreen (16:9)"
+author = "ISSDRecomp"
+description = "Native 16:9 for matches: the pitch, players and ball fill the wider view without stretching. Menus, FMV and other 2D screens stay 4:3. Experimental; disabled by default."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-00511"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen 16:9"
+description = "More of the pitch, no stretching. Online, the host's choice applies to both players."
+group = "Visual"
+default_enabled = false
+quick = true
+
+[[plugin]]
+feature = "widescreen"
+id = "issd.widescreen"

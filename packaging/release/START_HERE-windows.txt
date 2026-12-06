@@ -1,0 +1,38 @@
+International Superstar Soccer Deluxe Recomp @VERSION@ (Windows, 64-bit)
+
+REQUIREMENTS
+  - Windows 10 or Windows 11, 64-bit.
+  - A graphics card and driver with OpenGL 3.3 or newer (install the
+    vendor's driver; Windows' basic display driver is not enough).
+  - Your own dump of International Superstar Soccer Deluxe (Europe),
+    SLES-00511, as a single-track .cue + .bin. It is not included.
+  - Nothing to install: no Visual C++ redistributable, DirectX setup or
+    other runtime is needed. Everything is in this folder.
+
+GETTING STARTED
+  1. Unzip this folder anywhere you can write to, e.g. your Desktop,
+     Documents or a USB stick. Not inside C:\Program Files.
+  2. Run ISSDRecomp.exe.
+  3. The launcher asks for your disc image: choose the .cue file.
+  4. Optional: turn on Widescreen 16:9 and pick a HUD layout on the
+     launcher's Mods card. Online play is on the NETPLAY screen.
+
+PORTABLE
+  Everything the game writes stays in this folder: settings.toml, controls,
+  saves\ (memory cards and save states), cache\ and mods\. The game stores
+  nothing in AppData, Temp or your user folders (your graphics driver keeps
+  its own shader cache, as it does for every game). To move the game to
+  another PC, copy the whole folder; to remove it, delete the folder.
+
+  Windows SmartScreen may warn about an unrecognised app the first time,
+  because the executable is not signed. Choose "More info" > "Run anyway".
+
+BIOS
+  The game runs on the bundled open-source OpenBIOS. To use your own retail
+  PlayStation BIOS dump instead (e.g. SCPH-1001, exactly 512 KB), choose it
+  under PlayStation BIOS in the launcher. It is compiled once with the tools
+  in overlay_toolchain\ (a private Python and C compiler; nothing is
+  installed) and kept in cache\bios\.
+
+No game data or retail BIOS is included. Third-party licenses are in the
+licenses folder; the toolchain's own notices are inside overlay_toolchain\.
