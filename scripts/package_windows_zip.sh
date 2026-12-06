@@ -103,10 +103,12 @@ python3 psxrecomp/tools/release_stage.py stage-toolchain --stage "$STAGE" \
     --recomp-include "$ROOT/psxrecomp/runtime/include" \
     --dl-cache "$CACHE/downloads" --platform win
 
-# Only Windows' own DLLs (system + Universal CRT) may be imported.
+# Only Windows' own DLLs (the Universal CRT's api-ms-win-* set plus system
+# libraries present on every Windows 10/11 install) may be imported.
+SYSTEM_DLLS='advapi32|bcrypt|comctl32|comdlg32|crypt32|d2d1|dbghelp|dwmapi|dwrite|gdi32|hid|imm32|iphlpapi|kernel32|ole32|oleaut32|opengl32|setupapi|shell32|shlwapi|user32|uxtheme|version|winmm|ws2_32'
 for exe in "$STAGE/ISSDRecomp.exe" "$STAGE"/overlay_toolchain/psxrecomp-*.exe; do
     bad="$(x86_64-w64-mingw32-objdump -p "$exe" | awk '/DLL Name/ {print $3}' |
-           grep -viE '^(api-ms-win-|kernel32|user32|gdi32|shell32|ole32|oleaut32|advapi32|ws2_32|winmm|imm32|version|setupapi|cfgmgr32|hid|dinput8|dwmapi|uxtheme|opengl32|iphlpapi|bcrypt|crypt32|comdlg32|shlwapi|dbghelp|secur32|winhttp|ntdll|rpcrt4|msvcrt|dxgi|d3d11|d3d12|xinput1_4|powrprof|winhttp|mswsock|dnsapi|userenv|psapi|wininet|normaliz|comctl32|cfgmgr32|hid)\.dll$' || true)"
+           grep -viE '^api-ms-win-' | grep -viE "^($SYSTEM_DLLS)\.dll$" | tr '\n' ' ' || true)"
     [[ -z "$bad" ]] || { echo "$exe imports non-system DLLs: $bad" >&2; exit 1; }
 done
 

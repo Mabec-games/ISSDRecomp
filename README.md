@@ -194,6 +194,15 @@ against its SHA-256. The result imports only Windows' own DLLs.
 | `scripts/` | Release and AppImage packaging wrappers |
 | `psxrecomp/`, `recomp-ui/` | Framework and launcher UI (submodules) |
 
+## Contributors
+
+<a href="https://github.com/Mabec-games"><img src="https://github.com/Mabec-games.png?size=80" width="64" height="64" alt="Mabec-games"></a>
+
+- [**Mabec-games**](https://github.com/Mabec-games): project lead, ISS Deluxe recompilation, widescreen, HUD, online play and releases.
+
+Built on [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp) and
+[recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) by RetroPortingToolKit.
+
 ## Legal
 
 This repository contains no game code, graphics or audio from the original:
